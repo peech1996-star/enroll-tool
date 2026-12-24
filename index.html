@@ -130,12 +130,12 @@ tr.flash>td{animation:flash 1.6s}
 .bundle textarea{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;min-height:118px;resize:vertical}
 .bundle .bcheck{font-size:12px;margin-top:4px}
 @media (max-width:760px){.bundle .brow{grid-template-columns:1fr}}
-.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.thumb{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fafbfc}
-.thumb img{display:block;height:110px;max-width:260px;object-fit:contain}
-.thumb button{position:absolute;top:2px;right:2px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:4px;cursor:pointer;font-size:12px;line-height:1;padding:2px 5px}
-#imgTable textarea{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:5px 7px;width:100%;resize:vertical;line-height:1.45}
-#imgTable td{vertical-align:top}
+
+
+
+
+
+
 .chk-ok{color:var(--ok);font-size:12px}.chk-bad{color:var(--bad);font-size:12px;font-weight:500}
 .selbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;margin-bottom:10px;border:1px solid var(--line);border-radius:10px;background:#fafbfc;font-size:13px}
 .selbar.active{background:#fff6f5;border-color:#f3c3be}
@@ -260,20 +260,6 @@ tr.reqrow.warnrow>td:first-child{box-shadow:inset 3px 0 0 #e8a33a}
         <label class="wide">계산서발행주소<input id="d_계산서발행주소"></label>
       </div>
       <div class="row-actions" style="margin-top:12px"><button class="btn" id="dClear">입력 지우기</button><button class="btn primary" id="dSubmit">요청 추가</button></div>
-    </div>
-    <div id="dImage" class="hidden">
-      <p class="muted small-text" style="margin:6px 0 10px">입과요청서를 캡처해서 <b>Ctrl+V로 붙여넣거나</b> 이미지 파일을 끌어다 놓으세요(여러 장 가능). <b>캡처 읽기</b>를 누르면 Claude가 이미지 속 날짜·기업명·과목·인원·총인원을 읽고, 이 도구가 정식 과정명과 총인원으로 정리합니다. <span style="color:var(--warn)">이 기능을 쓸 때만 이미지가 Claude에게 보내져요.</span></p>
-      <div class="drop" id="imgDrop" tabindex="0"><strong>여기를 클릭하고 Ctrl+V (캡처 붙여넣기)</strong><span class="muted">또는 이미지 파일 끌어다 놓기 · 클릭해서 선택</span><input type="file" id="imgInput" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden></div>
-      <div id="imgThumbs" class="thumbs"></div>
-      <div class="row-actions" style="margin-top:8px;justify-content:space-between"><span class="muted small-text" id="imgStatus"></span>
-        <div style="display:flex;gap:8px"><button class="btn" id="imgClear">이미지 지우기</button><button class="btn hidden" id="imgStop">중지</button><button class="btn primary" id="imgRead">캡처 읽기</button></div></div>
-      <div id="imgResult" class="hidden" style="margin-top:12px">
-        <div class="muted small-text" style="margin-bottom:6px">읽은 내용 — 틀린 곳은 바로 고친 뒤 추가하세요. <b>검산</b>은 이미지의 총인원과 과목별 인원 합계가 맞는지 보여줘요.</div>
-        <div class="tablewrap" style="max-height:none"><table id="imgTable"><thead><tr><th style="width:110px">개강일</th><th style="width:16%">기업명</th><th>과목 (이미지 그대로)</th><th style="width:90px">인원</th><th style="width:150px">총인원 · 검산</th><th style="width:40px"></th></tr></thead><tbody></tbody></table></div>
-        <div class="fgrid" style="margin-top:10px;grid-template-columns:repeat(3,minmax(0,1fr))"><label>대리점명 (모든 행에 적용)<input id="imgDealer"></label></div>
-        <div class="row-actions" style="margin-top:10px"><button class="btn primary" id="imgAdd">요청으로 모두 추가</button></div>
-      </div>
-      <p class="muted small-text hidden" id="imgUnavail" style="color:var(--bad)">이 화면에서는 캡처 읽기를 쓸 수 없어요. claude.ai에서 이 아티팩트를 열어 주세요.</p>
     </div>
     <div id="dPaste" class="hidden">
       <p class="muted small-text" style="margin:6px 0 10px">다른 엑셀에서 <b>제목 줄(과목명·인원 등)까지 같이</b> 범위를 복사해서 아래 칸에 붙여넣으세요. 한 칸 안에 줄바꿈된 과목명도 그대로 읽어요. 제목 줄 없이 붙여넣으면 '입과 등록 및 연락현황' 열 순서로 읽습니다.</p>
@@ -1482,7 +1468,7 @@ function pasteAdd(){
   $('#pasteArea').value=''; $('#pasteInfo').textContent=`${reqs.length}건을 추가했어요${note?' · '+note:''}`;
   renderAll(); toast(`${reqs.length}건을 추가했어요`);
 }
-document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>{ document.querySelectorAll('[data-d]').forEach(x=>x.classList.toggle('on',x===b)); $('#dForm').classList.toggle('hidden',b.dataset.d!=='form'); $('#dPaste').classList.toggle('hidden',b.dataset.d!=='paste'); $('#dImage').classList.toggle('hidden',b.dataset.d!=='image'); if(b.dataset.d==='image') $('#imgDrop').focus(); }));
+document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>{ document.querySelectorAll('[data-d]').forEach(x=>x.classList.toggle('on',x===b)); $('#dForm').classList.toggle('hidden',b.dataset.d!=='form'); $('#dPaste').classList.toggle('hidden',b.dataset.d!=='paste'); }));
 $('#directToggle').addEventListener('click',e=>{ const h=$('#directBody').classList.toggle('hidden'); e.target.textContent=h?'펼치기':'접기'; });
 $('#dAddLine').addEventListener('click',()=>{ D_LINES.push({raw:'',count:''}); renderDLines(); const ins=$('#dLines').querySelectorAll('.draw'); ins[ins.length-1].focus(); });
 $('#dApplyAll').addEventListener('click',()=>{ const v=$('#dAllCnt').value.trim(); if(!v) return; D_LINES.forEach(l=>l.count=v); renderDLines(); });
@@ -1536,120 +1522,6 @@ wireBar('pv',SEL,()=>PV_VIS,deleteRequests,rerenderReqs,'건');
 wireBar('ms',MSEL,()=>MS_VIS,names=>{ const d=new Set(names); S.master=S.master.filter(m=>!d.has(m.name)); save(); refreshMaster(); if(FILES.length) renderGroups(); },()=>{ renderMaster(); updateSelBars(); });
 wireBar('al',ASEL,()=>AL_VIS,keys=>{ keys.forEach(k=>{ delete S.aliases[k]; delete S.aliasRaw[k]; }); save(); renderAliasCount(); if(FILES.length) renderGroups(); },()=>{ renderAlias(); updateSelBars(); });
 updateSelBars();
-
-// ===================== 캡처 이미지 읽기 =====================
-let IMGS=[], IMG_ROWS=[], SAMPLE=null, IMG_CTL=null;
-(async()=>{ try{ if(window.claude&&typeof window.claude.use==='function') SAMPLE=await window.claude.use('sample'); }catch(e){} })();
-function renderThumbs(){
-  $('#imgThumbs').innerHTML=IMGS.map((f,i)=>`<div class="thumb"><img src="${f.url}" alt=""><button data-i="${i}" title="빼기">×</button></div>`).join('');
-  $('#imgThumbs').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ URL.revokeObjectURL(IMGS[b.dataset.i].url); IMGS.splice(Number(b.dataset.i),1); renderThumbs(); }));
-  $('#imgStatus').textContent=IMGS.length?`이미지 ${IMGS.length}장`:'';
-}
-function addImages(files){
-  const ok=[...files].filter(f=>/^image\/(png|jpeg|webp|gif)$/.test(f.type));
-  if(!ok.length){ toast('PNG·JPG 이미지만 넣을 수 있어요'); return; }
-  ok.forEach(f=>IMGS.push({blob:f,url:URL.createObjectURL(f)})); renderThumbs();
-}
-const imgDrop=$('#imgDrop');
-imgDrop.addEventListener('click',()=>$('#imgInput').click());
-$('#imgInput').addEventListener('change',e=>{ addImages(e.target.files); e.target.value=''; });
-['dragenter','dragover'].forEach(ev=>imgDrop.addEventListener(ev,e=>{e.preventDefault();imgDrop.classList.add('over');}));
-['dragleave','drop'].forEach(ev=>imgDrop.addEventListener(ev,e=>{e.preventDefault();imgDrop.classList.remove('over');}));
-imgDrop.addEventListener('drop',e=>addImages(e.dataTransfer.files));
-// 캡처 붙여넣기: 캡처 탭이 열려 있으면 화면 어디서든 Ctrl+V
-document.addEventListener('paste',e=>{
-  if($('#dImage').classList.contains('hidden')||$('#directBody').classList.contains('hidden')) return;
-  const files=[...(e.clipboardData?.items||[])].filter(it=>it.kind==='file'&&/^image\//.test(it.type)).map(it=>it.getAsFile()).filter(Boolean);
-  if(!files.length) return; e.preventDefault(); addImages(files); toast(`캡처 ${files.length}장을 넣었어요`);
-});
-$('#imgClear').addEventListener('click',()=>{ IMGS.forEach(f=>URL.revokeObjectURL(f.url)); IMGS=[]; renderThumbs(); });
-const IMG_PROMPT=`이 이미지는 교육회사의 '입과요청서' 엑셀 화면 캡처입니다. 한 행(가로 줄)이 기업 한 곳의 요청입니다.
-각 행에서 다음을 읽어 주세요.
-- date: 날짜 칸 (예: "11월 11일"). 없으면 null
-- dealer: 대리점명 칸이 보이면 그 값, 없으면 null
-- company: 기업명 칸이 보이면 그 값, 없으면 null
-- courses: 과목명 칸의 각 줄을 위에서부터 순서대로, 적힌 그대로 (약어를 풀거나 고치지 말 것. 예: "성", "장", "퇴직", "안전하반기6H")
-- counts: 인원 칸의 각 줄 숫자를 위에서부터 순서대로 (숫자 배열)
-- total: 총인원 칸 숫자. 없으면 null
-잘리거나 읽을 수 없는 칸은 null로 두세요. 이미지에 없는 내용은 지어내지 마세요. 행 순서는 위에서 아래로.
-JSON만 답하세요: {"rows":[{"date":"11월 11일","dealer":null,"company":null,"courses":["성","장"],"counts":[37,37],"total":74}]}`;
-async function readImages(){
-  if(!IMGS.length){ toast('캡처 이미지를 먼저 넣어 주세요'); return; }
-  if(!SAMPLE){ $('#imgUnavail').classList.remove('hidden'); return; }
-  const lim=await SAMPLE.limits().catch(()=>null);
-  if(!lim||!lim.images){ $('#imgUnavail').classList.remove('hidden'); return; }
-  const max=lim.images.maxCount||5;
-  const btn=$('#imgRead'); btn.disabled=true; $('#imgStop').classList.remove('hidden');
-  let all=[];
-  try{
-    for(let i=0;i<IMGS.length;i+=max){
-      const part=IMGS.slice(i,i+max);
-      $('#imgStatus').textContent=`읽는 중… (${Math.min(i+max,IMGS.length)}/${IMGS.length}장) — 보통 10~40초 걸려요`;
-      IMG_CTL=new AbortController();
-      const res=await SAMPLE.json(IMG_PROMPT+(part.length>1?`\n이미지가 ${part.length}장이면 순서대로 모든 행을 rows 하나에 이어서 넣으세요.`:''),{images:part.map(f=>f.blob), signal:IMG_CTL.signal, modelTier:'default'});
-      const rows=Array.isArray(res)?res:(res&&Array.isArray(res.rows)?res.rows:[]);
-      all.push(...rows);
-    }
-    IMG_ROWS=all.map(normImgRow).filter(r=>r.courses.length||r.counts.length);
-    if(!IMG_ROWS.length){ $('#imgStatus').textContent='읽은 행이 없어요. 과목·인원 칸이 잘 보이게 캡처해 주세요.'; return; }
-    $('#imgStatus').textContent=`${IMG_ROWS.length}행을 읽었어요. 확인 후 추가하세요.`;
-    renderImgRows();
-  }catch(e){
-    const msg={cancelled:'중지했어요',not_granted:'Claude 사용을 허용하지 않아 읽을 수 없어요',sampling_disabled:'이 계정에서는 캡처 읽기를 쓸 수 없어요',images_unavailable:'이 화면에서는 이미지를 보낼 수 없어요',image_rejected:'이미지를 읽을 수 없어요 (PNG·JPG, 20MB 이하)',rate_limited:'요청이 많아요. 잠시 후 다시 눌러 주세요',invalid_json:'읽은 결과를 정리하지 못했어요. 다시 눌러 보거나 캡처를 나눠 주세요',refused:'이 이미지는 읽을 수 없어요',session_expired:'다시 로그인해 주세요'}[e&&e.code]||'읽는 중 문제가 생겼어요. 다시 눌러 주세요';
-    $('#imgStatus').textContent=msg; if(e&&['not_granted','sampling_disabled','images_unavailable','capability_disabled','not_declared'].includes(e.code)) $('#imgUnavail').classList.remove('hidden');
-  }finally{ btn.disabled=false; $('#imgStop').classList.add('hidden'); IMG_CTL=null; }
-}
-function normImgRow(r){
-  const arr=v=>Array.isArray(v)?v:(v==null?[]:String(v).split('\n'));
-  return { date:r&&r.date?String(r.date):'', dealer:r&&r.dealer?String(r.dealer):'', company:r&&r.company?String(r.company):'',
-    courses:arr(r&&r.courses).map(x=>String(x??'').trim()).filter(Boolean),
-    counts:arr(r&&r.counts).map(x=>{ const m=String(x??'').normalize('NFKC').match(/\d+/); return m?m[0]:''; }).filter(x=>x!==''),
-    total:r&&r.total!=null&&String(r.total).match(/\d+/)?String(r.total).match(/\d+/)[0]:'' };
-}
-// "11월 11일" → 날짜값 (올해 기준)
-function parseKDate(t){
-  t=String(t||'').normalize('NFKC').trim(); if(!t) return '';
-  let m=t.match(/(\d{4})[.\-\/년\s]+(\d{1,2})[.\-\/월\s]+(\d{1,2})/); if(m) return toSerial(`${m[1]}-${m[2]}-${m[3]}`);
-  m=t.match(/(\d{1,2})\s*[월.\/-]\s*(\d{1,2})/); if(m){ const y=new Date().getFullYear(); return toSerial(`${y}-${m[1]}-${m[2]}`); }
-  return t;
-}
-function imgCheck(r){
-  const fake=makeReq({'과목명':r.courses.join('\n'),'인원':r.counts.join('\n'),'총인원':r.total?Number(r.total):undefined},'캡처',0);
-  const ls=linesOf(fake), sum=sumCount(ls);
-  return {sum, n:ls.length, ok: r.total? Number(r.total)===sum : null};
-}
-function renderImgRows(){
-  $('#imgResult').classList.remove('hidden');
-  const tb=$('#imgTable tbody');
-  tb.innerHTML=IMG_ROWS.map((r,i)=>{ const c=imgCheck(r);
-    return `<tr data-i="${i}"><td><input class="im" data-k="date" value="${esc(r.date)}" placeholder="11월 11일"></td>
-      <td><input class="im" data-k="company" value="${esc(r.company)}" placeholder="기업명"></td>
-      <td><textarea class="im" data-k="courses" rows="${Math.max(2,r.courses.length)}">${esc(r.courses.join('\n'))}</textarea></td>
-      <td><textarea class="im" data-k="counts" rows="${Math.max(2,r.counts.length)}" style="text-align:right">${esc(r.counts.join('\n'))}</textarea></td>
-      <td><input class="im" data-k="total" value="${esc(r.total)}" placeholder="총인원" style="text-align:right"><div style="margin-top:4px">${c.n}과목 · 합계 ${c.sum}명 ${c.ok===null?'':c.ok?'<span class="chk-ok">✓ 맞음</span>':'<span class="chk-bad">≠ 다름</span>'}</div></td>
-      <td><button class="x" title="이 행 빼기">×</button></td></tr>`; }).join('');
-  tb.querySelectorAll('tr').forEach(tr=>{ const i=Number(tr.dataset.i);
-    tr.querySelectorAll('.im').forEach(el=>el.addEventListener('change',()=>{ const k=el.dataset.k, r=IMG_ROWS[i];
-      if(k==='courses') r.courses=el.value.split('\n').map(x=>x.trim()).filter(Boolean);
-      else if(k==='counts') r.counts=clipNums(el.value.split(/\n|\s+/));
-      else r[k]=el.value.trim();
-      renderImgRows(); }));
-    tr.querySelector('.x').addEventListener('click',()=>{ IMG_ROWS.splice(i,1); renderImgRows(); });
-  });
-  if(!IMG_ROWS.length) $('#imgResult').classList.add('hidden');
-}
-$('#imgRead').addEventListener('click',readImages);
-$('#imgStop').addEventListener('click',()=>IMG_CTL&&IMG_CTL.abort());
-$('#imgAdd').addEventListener('click',()=>{
-  if(!IMG_ROWS.length) return;
-  const f=directFile(), dealer=$('#imgDealer').value.trim(); let n=0;
-  IMG_ROWS.forEach(r=>{ const fields={}; if(dealer||r.dealer) fields['대리점명']=dealer||r.dealer; if(r.company) fields['기업명']=r.company;
-    const d=parseKDate(r.date); if(d!=='') fields['개강일']=d;
-    fields['과목명']=r.courses.join('\n'); fields['인원']=r.counts.join('\n'); if(r.total) fields['총인원']=Number(r.total);
-    f.requests.push(makeReq(fields,'캡처',f.requests.length+1)); n++; });
-  IMG_ROWS=[]; $('#imgResult').classList.add('hidden'); $('#imgStatus').textContent=`${n}건을 요청으로 추가했어요. 아래 요청별 보기·결과 미리보기에서 확인하세요.`;
-  renderAll(); toast(`캡처에서 ${n}건을 추가했어요`);
-});
 
 // ===================== 묶음 과정 편집 =====================
 function renderBundles(){
